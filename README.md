@@ -16,6 +16,8 @@ A set of Claude Code skills implementing the Research-Plan-Implement (RPI) workf
 
 ## Installation
 
+### Per-project
+
 Copy the `skills/` folder into your project's `.claude/` directory:
 
 ```bash
@@ -26,19 +28,12 @@ cp -r /path/to/rpi-skills/skills/ /path/to/your-project/.claude/skills/
 cp -r /path/to/rpi-skills/skills/rpi-researching-feature /path/to/your-project/.claude/skills/
 ```
 
-The target structure should look like:
+### Global (all projects)
 
-```
-your-project/
-└── .claude/
-    └── skills/
-        ├── rpi-researching-feature/SKILL.md
-        ├── rpi-planning-implementation/SKILL.md
-        ├── rpi-implementing-plan/SKILL.md
-        ├── rpi-reviewing-gated/SKILL.md
-        ├── rpi-documenting-decision/SKILL.md
-        ├── rpi-logging-implementation/SKILL.md
-        └── rpi-running-autonomous/SKILL.md
+Copy to your home directory to make skills available to every Claude Code session:
+
+```bash
+cp -r /path/to/rpi-skills/skills/ ~/.claude/skills/
 ```
 
 ## Usage
