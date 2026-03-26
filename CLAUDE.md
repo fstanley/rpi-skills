@@ -8,14 +8,14 @@ A collection of Claude Code skills implementing the Research-Plan-Implement (RPI
 
 ## Architecture
 
-The RPI workflow is a 3-phase pipeline with self-review gates:
+The RPI workflow is a 3-phase pipeline where automatic review gating happens during implementation:
 
-1. **Research** (`/rpi-researching-feature`) → produces `research.md` → auto-triggers `/rpi-reviewing-gated` → waits for human approval
-2. **Plan** (`/rpi-planning-implementation`) → produces `plan.md` → auto-triggers `/rpi-reviewing-gated` → waits for human approval
+1. **Research** (`/rpi-researching-feature`) → produces `research.md` → waits for human approval
+2. **Plan** (`/rpi-planning-implementation`) → produces `plan.md` → waits for human approval
 3. **Implement** (`/rpi-implementing-plan`) → produces code changes → auto-triggers `/rpi-logging-implementation` then `/rpi-reviewing-gated`
 
 Supporting skills:
-- **`/rpi-reviewing-gated`** — Polymorphic reviewer that auto-detects artifact type. Severity-rated (High/Medium/Low). High items trigger automatic retry (max 3 attempts). No human gate.
+- **`/rpi-reviewing-gated`** — Polymorphic reviewer that auto-detects artifact type. Auto-invoked after implementation, and can also be run manually for research or plan artifacts. Severity-rated (High/Medium/Low). High items trigger automatic retry (max 3 attempts). No human gate.
 - **`/rpi-documenting-decision`** — ADR-style decision records (`decision-*.md`). Invoked during research or planning when multiple valid approaches exist. No human gate.
 - **`/rpi-logging-implementation`** — Post-implementation devlog (`devlog-NNN.md`). No human gate.
 - **`/rpi-running-autonomous`** — Autonomous orchestrator that runs all phases without human gates.

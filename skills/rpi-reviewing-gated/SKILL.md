@@ -1,6 +1,6 @@
 ---
 name: rpi-reviewing-gated
-description: Performs a structured self-review of an artifact (research.md, plan.md, or code changes) with severity-rated findings and a pass/revise verdict. Auto-triggered after research, planning, or implementation phases. Loops back automatically on failure.
+description: Performs a structured self-review of an artifact (research.md, plan.md, or code changes) with severity-rated findings and a pass/revise verdict. Auto-triggered after implementation and available for manual use on research or planning artifacts. Loops back automatically on failure.
 ---
 
 # Gated Review
@@ -130,6 +130,6 @@ Polymorphic self-review skill. Auto-detects the artifact to review and produces 
 
 ## Notes
 
-- This skill is auto-invoked. It should never wait for human approval to start.
+- This skill is auto-invoked after implementation. It can also be run manually for research or planning artifacts.
 - Be genuinely critical. A review that always passes is worthless.
 - The 3-attempt retry cap prevents infinite loops.

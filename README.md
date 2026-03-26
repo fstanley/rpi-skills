@@ -48,7 +48,7 @@ Run skills individually. The three major phases ask for confirmation before star
 /rpi-implementing-plan
 ```
 
-Reviews, decisions, and devlogs trigger automatically between phases.
+Decisions can be recorded during research or planning, and implementation automatically triggers the devlog and gated review.
 
 ### Autonomous
 
@@ -61,12 +61,12 @@ Run the full RPI cycle without interaction:
 ## Workflow
 
 ```
-/rpi-researching-feature ──→ /rpi-reviewing-gated ──→ human approval
-                                                    │
-                                                    ▼
-                              /rpi-planning-implementation ──→ /rpi-reviewing-gated ──→ human approval
-                                                                                    │
-                                                                                    ▼
+/rpi-researching-feature ──→ human approval
+                                │
+                                ▼
+                              /rpi-planning-implementation ──→ human approval
+                                                                  │
+                                                                  ▼
                                                               /rpi-implementing-plan ──→ /rpi-logging-implementation
                                                                                           │
                                                                                           ▼
@@ -85,8 +85,6 @@ All artifacts are written to the project root:
 | `plan.md` | `/rpi-planning-implementation` |
 | `decision-*.md` | `/rpi-documenting-decision` |
 | `devlog-NNN.md` | `/rpi-logging-implementation` |
-| `research-review-NNN.md` | `/rpi-reviewing-gated` |
-| `plan-review-NNN.md` | `/rpi-reviewing-gated` |
 | `code-review-NNN.md` | `/rpi-reviewing-gated` |
 
 ## Dependencies between skills
@@ -95,6 +93,6 @@ Skills are designed to work independently but produce better results together:
 
 - `/rpi-planning-implementation` checks for `research.md` (soft dependency)
 - `/rpi-implementing-plan` checks for `plan.md` (effectively required)
-- `/rpi-reviewing-gated` auto-detects the most recently modified artifact
+- `/rpi-reviewing-gated` is auto-invoked after implementation and can also be run manually against research, planning, or code artifacts
 - `/rpi-documenting-decision` reads `research.md` and `plan.md` for context if available
 - `/rpi-logging-implementation` reads `plan.md` and recent git changes

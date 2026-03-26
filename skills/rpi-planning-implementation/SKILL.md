@@ -1,6 +1,6 @@
 ---
 name: rpi-planning-implementation
-description: Creates a structured implementation plan (plan.md) for a feature or task, detailing technical design, approach, and alternatives. Checks for research.md to build upon. Best invoked after research is complete or when jumping straight to planning without prior research. Triggers self-review automatically.
+description: Creates a structured implementation plan (plan.md) for a feature or task, detailing technical design, approach, and alternatives. Checks for research.md to build upon. Best invoked after research is complete or when jumping straight to planning without prior research.
 ---
 
 # Planning Implementation
@@ -19,7 +19,7 @@ Creates a structured implementation plan. Produces `plan.md` in the project root
 
 4. **Document decisions** — If planning surfaces new decision points, invoke `/rpi-documenting-decision`.
 
-5. **Trigger review** — When plan.md is complete, invoke `/rpi-reviewing-gated`. Do not ask the user before triggering the review.
+5. **Finish** — When plan.md is complete, stop and return control to the user. Do not auto-invoke `/rpi-reviewing-gated`.
 
 ## Template
 
