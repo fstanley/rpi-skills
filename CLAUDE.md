@@ -1,0 +1,30 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## What This Is
+
+A collection of Claude Code skills implementing the Research-Plan-Implement (RPI) workflow. These are not application code — each subdirectory under `skills/` contains a single `SKILL.md` file that defines a skill for Claude Code's `/skill` invocation system. Installation is `cp -r skills/ <project>/.claude/skills/`.
+
+## Architecture
+
+The RPI workflow is a 3-phase pipeline with self-review gates:
+
+1. **Research** (`/researching-feature`) → produces `research.md` → auto-triggers `/reviewing-gated` → waits for human approval
+2. **Plan** (`/planning-implementation`) → produces `plan.md` → auto-triggers `/reviewing-gated` → waits for human approval
+3. **Implement** (`/implementing-plan`) → produces code changes → auto-triggers `/logging-implementation` then `/reviewing-gated`
+
+Supporting skills:
+- **`/reviewing-gated`** — Polymorphic reviewer that auto-detects artifact type. Severity-rated (High/Medium/Low). High items trigger automatic retry (max 3 attempts). No human gate.
+- **`/documenting-decision`** — ADR-style decision records (`decision-*.md`). Invoked during research or planning when multiple valid approaches exist. No human gate.
+- **`/logging-implementation`** — Post-implementation devlog (`devlog-NNN.md`). No human gate.
+- **`/running-rpi`** — Autonomous orchestrator that runs all phases without human gates.
+
+Key design decisions:
+- Skills communicate through markdown artifacts in the project root (`research.md`, `plan.md`, `decision-*.md`, `devlog-NNN.md`, `*-review-NNN.md`)
+- Dependencies between skills are soft — each skill checks for predecessor artifacts but can run independently
+- The review gate is the only skill that loops (retry on High severity findings, max 3 attempts)
+
+## Editing Skills
+
+All skills live under `skills/`. Each skill is defined entirely by its `SKILL.md` file with YAML frontmatter (`name`, `description`) followed by markdown instructions. The frontmatter `description` field is what Claude Code uses to match user intent to skills, so it must accurately summarize the skill's purpose and trigger conditions.
