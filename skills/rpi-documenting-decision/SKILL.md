@@ -1,5 +1,5 @@
 ---
-name: documenting-decision
+name: rpi-documenting-decision
 description: Creates an ADR-style decision record (decision-*.md) when a feature or task surfaces a choice between multiple valid approaches. Auto-invoked during research or planning phases. Reads research.md and plan.md for context if available.
 ---
 

@@ -10,15 +10,15 @@ A collection of Claude Code skills implementing the Research-Plan-Implement (RPI
 
 The RPI workflow is a 3-phase pipeline with self-review gates:
 
-1. **Research** (`/researching-feature`) → produces `research.md` → auto-triggers `/reviewing-gated` → waits for human approval
-2. **Plan** (`/planning-implementation`) → produces `plan.md` → auto-triggers `/reviewing-gated` → waits for human approval
-3. **Implement** (`/implementing-plan`) → produces code changes → auto-triggers `/logging-implementation` then `/reviewing-gated`
+1. **Research** (`/rpi-researching-feature`) → produces `research.md` → auto-triggers `/rpi-reviewing-gated` → waits for human approval
+2. **Plan** (`/rpi-planning-implementation`) → produces `plan.md` → auto-triggers `/rpi-reviewing-gated` → waits for human approval
+3. **Implement** (`/rpi-implementing-plan`) → produces code changes → auto-triggers `/rpi-logging-implementation` then `/rpi-reviewing-gated`
 
 Supporting skills:
-- **`/reviewing-gated`** — Polymorphic reviewer that auto-detects artifact type. Severity-rated (High/Medium/Low). High items trigger automatic retry (max 3 attempts). No human gate.
-- **`/documenting-decision`** — ADR-style decision records (`decision-*.md`). Invoked during research or planning when multiple valid approaches exist. No human gate.
-- **`/logging-implementation`** — Post-implementation devlog (`devlog-NNN.md`). No human gate.
-- **`/running-rpi`** — Autonomous orchestrator that runs all phases without human gates.
+- **`/rpi-reviewing-gated`** — Polymorphic reviewer that auto-detects artifact type. Severity-rated (High/Medium/Low). High items trigger automatic retry (max 3 attempts). No human gate.
+- **`/rpi-documenting-decision`** — ADR-style decision records (`decision-*.md`). Invoked during research or planning when multiple valid approaches exist. No human gate.
+- **`/rpi-logging-implementation`** — Post-implementation devlog (`devlog-NNN.md`). No human gate.
+- **`/rpi-running-autonomous`** — Autonomous orchestrator that runs all phases without human gates.
 
 Key design decisions:
 - Skills communicate through markdown artifacts in the project root (`research.md`, `plan.md`, `decision-*.md`, `devlog-NNN.md`, `*-review-NNN.md`)

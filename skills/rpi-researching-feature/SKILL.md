@@ -1,6 +1,6 @@
 ---
-name: researching-feature
-description: Conducts structured research for a feature or task, producing a research.md with requirements, architecture, constraints, and open questions. Use when starting new work that needs investigation before planning. Triggers self-review automatically after completion.
+name: rpi-researching-feature
+description: Conducts structured research for a feature or task, producing a research.md with requirements, architecture, constraints, and open questions. Best invoked when starting new work that needs investigation before planning. Triggers self-review automatically after completion.
 ---
 
 # Researching Feature
@@ -17,9 +17,9 @@ Conducts structured research before implementation planning. Produces `research.
 
 3. **Write research.md** — Use the template below. Focus on what Claude does not already know from reading the codebase. Do not pad with obvious information.
 
-4. **Document decisions** — If research surfaces a decision point with multiple valid options, invoke `/documenting-decision` to capture it.
+4. **Document decisions** — If research surfaces a decision point with multiple valid options, invoke `/rpi-documenting-decision` to capture it.
 
-5. **Trigger review** — When research.md is complete, invoke `/reviewing-gated` to self-review the artifact. Do not ask the user before triggering the review.
+5. **Trigger review** — When research.md is complete, invoke `/rpi-reviewing-gated` to self-review the artifact. Do not ask the user before triggering the review.
 
 ## Template
 

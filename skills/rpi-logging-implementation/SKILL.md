@@ -1,6 +1,6 @@
 ---
-name: logging-implementation
-description: Writes a devlog (devlog-NNN.md) summarizing what was implemented, tricky parts, decisions made, and deviations from the plan. Auto-invoked after implementing-plan completes. Checks plan.md and recent git changes for context.
+name: rpi-logging-implementation
+description: Writes a devlog (devlog-NNN.md) summarizing what was implemented, tricky parts, decisions made, and deviations from the plan. Auto-invoked after rpi-implementing-plan completes. Checks plan.md and recent git changes for context.
 ---
 
 # Logging Implementation
@@ -18,7 +18,7 @@ Captures implementation context in a devlog. Produces `devlog-NNN.md` in the pro
 
 3. **Write devlog** — Use the template below. Focus on what is not obvious from reading the code or the diff.
 
-4. **Continue** — Control returns to the invoking skill (typically `/implementing-plan`, which then triggers `/reviewing-gated`).
+4. **Continue** — Control returns to the invoking skill (typically `/rpi-implementing-plan`, which then triggers `/rpi-reviewing-gated`).
 
 ## Template
 

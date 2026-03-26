@@ -1,5 +1,5 @@
 ---
-name: reviewing-gated
+name: rpi-reviewing-gated
 description: Performs a structured self-review of an artifact (research.md, plan.md, or code changes) with severity-rated findings and a pass/revise verdict. Auto-triggered after research, planning, or implementation phases. Loops back automatically on failure.
 ---
 
