@@ -11,15 +11,19 @@ Conducts structured research before implementation planning. Produces `research.
 
 1. **Confirm scope** — Summarize what you are about to research and what the user provided as input. Ask: "I'm about to research [topic] covering [scope]. Proceed?" Wait for approval before continuing.
 
-2. **Check for context** — Look for existing artifacts in the project root:
-   - `research.md` — if it exists, ask whether to overwrite or build on it
+2. **Determine output filename** — Check if `research.md` already exists in the project root.
+   - **Does not exist:** Output will be `research.md` (the primary research file).
+   - **Exists and this research is for the same topic:** Ask whether to overwrite or build on it.
+   - **Exists and this research is for a different/secondary topic** (e.g. a regression discovered during implementation): Output will be `research-<descriptor>.md` where `<descriptor>` is a short camelCase label you choose to describe the secondary topic (e.g. `research-regressionFix.md`, `research-authEdgeCase.md`). Inform the user of the chosen filename.
+
+3. **Check for context** — Look for existing artifacts in the project root:
    - Any relevant code, configs, or docs in the project that inform the research
 
-3. **Write research.md** — Use the template below. Focus on what Claude does not already know from reading the codebase. Do not pad with obvious information.
+4. **Write research file** — Use the template below. Write to the filename determined in step 2. Focus on what Claude does not already know from reading the codebase. Do not pad with obvious information.
 
-4. **Document decisions** — If research surfaces a decision point with multiple valid options, invoke `/rpi-documenting-decision` to capture it.
+5. **Document decisions** — If research surfaces a decision point with multiple valid options, invoke `/rpi-documenting-decision` to capture it.
 
-5. **Finish** — When research.md is complete, stop and return control to the user. Do not auto-invoke `/rpi-reviewing-gated`.
+6. **Finish** — When the research file is complete, stop and return control to the user. Do not auto-invoke `/rpi-reviewing-gated`.
 
 ## Template
 

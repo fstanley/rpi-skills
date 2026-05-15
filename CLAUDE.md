@@ -19,9 +19,11 @@ Supporting skills:
 - **`/rpi-documenting-decision`** — ADR-style decision records (`decision-*.md`). Invoked during research or planning when multiple valid approaches exist. No human gate.
 - **`/rpi-logging-implementation`** — Post-implementation devlog (`devlog-NNN.md`). No human gate.
 - **`/rpi-running-autonomous`** — Autonomous orchestrator that runs all phases without human gates.
+- **`/rpi-archiving-artifacts`** — Collects all RPI markdown artifacts into a dated folder with a one-page summary. Manually invoked at the end of a feature for archival.
 
 Key design decisions:
 - Skills communicate through markdown artifacts in the project root (`research.md`, `plan.md`, `decision-*.md`, `devlog-NNN.md`, `*-review-NNN.md`)
+- Secondary research/plan files use `research-<descriptor>.md` and `plan-<descriptor>.md` naming (e.g. `research-regressionFix.md`) when the primary files already exist for a different topic
 - Dependencies between skills are soft — each skill checks for predecessor artifacts but can run independently
 - The review gate is the only skill that loops (retry on High severity findings, max 3 attempts)
 
